@@ -1,0 +1,53 @@
+class Solution {
+    public boolean isValidSudoku(char[][] board) {
+        final Map<Integer, Set<Character>> rowToElements = new HashMap<>();
+        final Map<Integer, Set<Character>> colToElements = new HashMap<>();
+        final Map<String, Set<Character>> boxToElements = new HashMap<>();
+
+        for (int row=0; row < 9; row++) {
+            for (int col=0; col < 9; col++) {
+                char cur = board[row][col];
+
+                if (cur == '.') {
+                    continue;
+                }
+
+                // Add to row
+                rowToElements.putIfAbsent(row, new HashSet<>());
+                if (rowToElements.get(row).contains(cur)) {
+                    // fail - this row already had the char
+                    return false;
+                }
+
+                rowToElements.get(row).add(cur);
+
+
+                // Add to col
+                colToElements.putIfAbsent(col, new HashSet<>());
+                if (colToElements.get(col).contains(cur)) {
+                    // fail - this col already had the char
+                    return false;
+                }
+                
+                colToElements.get(col).add(cur);
+
+                // Add to box
+                int boxIdxRow = row / 3;
+                int boxIdxCol = col / 3;
+                int[] boxKeyArr = new int[]{boxIdxRow, boxIdxCol};
+                String boxKey = Arrays.toString(boxKeyArr);
+
+                boxToElements.putIfAbsent(boxKey, new HashSet<>());
+                if (boxToElements.get(boxKey).contains(cur)) {
+                    // fail - this  already had the char
+                    return false;
+                }
+                
+                boxToElements.get(boxKey).add(cur);
+            }
+        }
+
+        return true;
+
+    }
+}
